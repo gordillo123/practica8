@@ -53,7 +53,7 @@
             />
 
             <div class="col-12">
-                <button class="btn btn-primary" type="submit">Guardar Producto</button>
+                <button class="btn btn-primary" type="submit" id="saveProductBtn">Guardar Producto</button>
                 <a href="{{ route('products.index') }}" class="btn btn-secondary ms-2">Cancelar</a>
             </div>
         </form>
@@ -85,6 +85,34 @@
                     }, false)
                 })
             })()
+
+            // Prevención de doble envío del formulario
+            document.addEventListener('DOMContentLoaded', function() {
+                const form = document.querySelector('.needs-validation');
+                const submitBtn = document.getElementById('saveProductBtn');
+                const originalText = submitBtn.innerHTML;
+                let isSubmitting = false;
+
+                form.addEventListener('submit', function(e) {
+                    // Si el formulario ya pasó la validación HTML5
+                    if (form.checkValidity()) {
+                        // Prevenir múltiples envíos
+                        if (isSubmitting) {
+                            e.preventDefault();
+                            return false;
+                        }
+
+                        // Marcar como enviando
+                        isSubmitting = true;
+
+                        // Deshabilitar botón
+                        submitBtn.disabled = true;
+
+                        // Cambiar texto a indicador de carga
+                        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Guardando...';
+                    }
+                });
+            });
             // @if (session()->has('errors'))
             //     @foreach (session('errors')->all() as $error)
             //         console.log("{{ $error }}");
