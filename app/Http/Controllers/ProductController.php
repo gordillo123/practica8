@@ -45,19 +45,19 @@ class ProductController extends Controller
             Log::info("All files:", $request->allFiles());
             Log::info(
                 "Has file image: " .
-                    ($request->hasFile("image") ? "YES" : "NO"),
+                ($request->hasFile("image") ? "YES" : "NO"),
             );
             if ($request->hasFile("image")) {
                 $file = $request->file("image");
                 Log::info(
                     "File info: " .
-                        json_encode([
-                            "name" => $file->getClientOriginalName(),
-                            "size" => $file->getSize(),
-                            "mime" => $file->getMimeType(),
-                            "valid" => $file->isValid(),
-                            "error" => $file->getError(),
-                        ]),
+                    json_encode([
+                    "name" => $file->getClientOriginalName(),
+                    "size" => $file->getSize(),
+                    "mime" => $file->getMimeType(),
+                    "valid" => $file->isValid(),
+                    "error" => $file->getError(),
+                ]),
                 );
             }
 
@@ -99,7 +99,8 @@ class ProductController extends Controller
                         }
                     }
                 }
-            } else {
+            }
+            else {
                 // agregar producto nuevo (sin imagen primero)
                 $product = Product::create($validated);
 
@@ -119,7 +120,8 @@ class ProductController extends Controller
                         Log::info(
                             "Image path saved: " . $uploadResult["path"],
                         );
-                    } else {
+                    }
+                    else {
                         Log::error(
                             "Image upload failed: " . $uploadResult["message"],
                         );
@@ -129,9 +131,11 @@ class ProductController extends Controller
             return redirect()
                 ->route("products.index")
                 ->with("success", "Producto registrado exitosamente.");
-        } catch (ValidationException $e) {
+        }
+        catch (ValidationException $e) {
             return redirect()->back()->withErrors($e->errors())->withInput();
-        } catch (\Exception $e) {
+        }
+        catch (\Exception $e) {
             return redirect()
                 ->back()
                 ->withInput()
@@ -217,8 +221,8 @@ class ProductController extends Controller
         $data = $data->map(function ($product) {
             $imageHtml = "";
             if (
-                $product->image &&
-                Storage::disk("public")->exists($product->image)
+            $product->image &&
+            Storage::disk("public")->exists($product->image)
             ) {
                 $imageHtml =
                     '<img src="' .
@@ -226,26 +230,27 @@ class ProductController extends Controller
                     '" alt="' .
                     $product->name .
                     '" class="img-thumbnail" style="width: 50px; height: 50px; object-fit: cover;">';
-            } else {
+            }
+            else {
                 $imageHtml =
                     '<div class="bg-light d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; border-radius: 4px;"><i class="bi bi-image text-muted"></i></div>';
             }
 
             return [
-                "image" => $imageHtml,
-                "name" => $product->name,
-                "description" => $product->description,
-                "price" => '$' . number_format($product->price, 2),
-                "actions" =>
-                    '
+            "image" => $imageHtml,
+            "name" => $product->name,
+            "description" => $product->description,
+            "price" => '$' . number_format($product->price, 2),
+            "actions" =>
+            '
                     <button class="btn btn-primary btn-sm" onclick="execute(\'/products/' .
-                    $product->id .
-                    '/edit\')">
+            $product->id .
+            '/edit\')">
                         <i class="bi bi-pencil"></i> <span class="d-none d-sm-inline">Edit</span>
                     </button>
                     <button class="btn btn-danger btn-sm" onclick="deleteRecord(\'/products/' .
-                    $product->id .
-                    '\')">
+            $product->id .
+            '\')">
                         <i class="bi bi-trash"></i> <span class="d-none d-sm-inline">Delete</span>
                     </button>
                 ',
@@ -254,7 +259,7 @@ class ProductController extends Controller
 
         // Respuesta JSON en formato requerido por DataTables
         return response()->json([
-            "draw" => (int) $request->input("draw"), // Eco del draw para sync
+            "draw" => (int)$request->input("draw"), // Eco del draw para sync
             "recordsTotal" => $totalRecords,
             "recordsFiltered" => $recordsFiltered,
             "data" => $data,
@@ -275,8 +280,51 @@ class ProductController extends Controller
                 $product->image,
                 "producto_" . $product->id . "_" . basename($product->image),
             );
-        } catch (\Exception $e) {
+        }
+        catch (\Exception $e) {
             abort(404, "Archivo no encontrado");
         }
+    }
+
+    /**
+     * Show welcome page with paginated products
+     * Shows 12 products per page (4 products per row, 3 rows per page)
+     */
+    public function welcome(Request $request)
+    {
+        $products = Product::orderBy('created_at', 'desc')->paginate(20);
+
+        // Add pagination info for display
+        $paginationInfo = [
+            'current_page' => $products->currentPage(),
+            'total_pages' => $products->lastPage(),
+            'per_page' => $products->perPage(),
+            'total_items' => $products->total(),
+            'showing_from' => $products->firstItem(),
+            'showing_to' => $products->lastItem(),
+        ];
+
+        return view("welcome", compact('products', 'paginationInfo'));
+    }
+
+    /**
+     * Show welcome-simple page with paginated products
+     * Shows 12 products per page (4 products per row, 3 rows per page)
+     */
+    public function welcomeSimple(Request $request)
+    {
+        $products = Product::orderBy('created_at', 'desc')->paginate(20);
+
+        // Add pagination info for display
+        $paginationInfo = [
+            'current_page' => $products->currentPage(),
+            'total_pages' => $products->lastPage(),
+            'per_page' => $products->perPage(),
+            'total_items' => $products->total(),
+            'showing_from' => $products->firstItem(),
+            'showing_to' => $products->lastItem(),
+        ];
+
+        return view("welcome-simple", compact('products', 'paginationInfo'));
     }
 }
