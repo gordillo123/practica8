@@ -73,19 +73,46 @@
         <div class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
             <main class="w-full max-w-7xl px-6 lg:px-8 py-8">
                 <div class="w-full">
-                    <div class="text-center mb-20">
+                    <div class="text-center mb-16">
                         <h1 class="text-5xl lg:text-7xl font-display font-bold mb-6 tracking-tight dark:text-white">
                             Explora <span class="accent-gradient bg-clip-text text-transparent italic">lo Extraordinario</span>
                         </h1>
-                        <p class="text-gray-500 dark:text-gray-400 text-xl font-light max-w-2xl mx-auto">
+                        <p class="text-gray-500 dark:text-gray-400 text-xl font-light max-w-2xl mx-auto mb-10">
                             Una colección curada de productos excepcionales para tu estilo de vida.
                         </p>
+
+                        {{-- Search Bar --}}
+                        <div class="max-w-2xl mx-auto mb-12 relative group">
+                            <form action="{{ route('welcome') }}" method="GET" class="relative">
+                                <div class="absolute inset-y-0 left-6 flex items-center pointer-events-none">
+                                    <svg class="w-5 h-5 text-gray-400 group-focus-within:text-accent transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                    </svg>
+                                </div>
+                                <input type="text" name="search" value="{{ request('search') }}" 
+                                       placeholder="Buscar por nombre de producto..." 
+                                       class="w-full pl-16 pr-24 py-5 bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-[2rem] shadow-xl focus:ring-4 focus:ring-accent/10 focus:border-accent outline-none transition-all text-lg placeholder:text-gray-400 dark:text-white">
+                                <button type="submit" class="absolute right-3 top-3 bottom-3 px-8 bg-accent text-white font-semibold rounded-[1.5rem] hover:shadow-lg hover:shadow-accent/30 transition-all flex items-center justify-center">
+                                    Buscar
+                                </button>
+                            </form>
+
+                            @if(request('search'))
+                                <div class="mt-4 flex items-center justify-center gap-2">
+                                    <span class="text-sm text-gray-400">Resultados para: <span class="text-accent font-medium">"{{ request('search') }}"</span></span>
+                                    <a href="{{ route('welcome') }}" class="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-accent flex items-center gap-1 transition-colors">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"/></svg>
+                                        Limpiar Filtro
+                                    </a>
+                                </div>
+                            @endif
+                        </div>
                         
                         @if($products->total() > 0)
-                            <div class="mt-8 inline-flex items-center gap-2 px-6 py-2 glass-badge rounded-full shadow-sm border-gray-100 dark:border-white/5">
+                            <div class="inline-flex items-center gap-2 px-6 py-2 glass-badge rounded-full shadow-sm border-gray-100 dark:border-white/5">
                                 <span class="flex h-2 w-2 rounded-full bg-accent animate-pulse"></span>
                                 <span class="text-gray-600 dark:text-gray-300 text-sm font-medium tracking-wide uppercase">
-                                    Página {{ $products->currentPage() }} de {{ $products->lastPage() }} • {{ $products->total() }} Artículos
+                                    {{ request('search') ? "Encontrados: {$products->total()} Artículos" : "Página {$products->currentPage()} de {$products->lastPage()} • {$products->total()} Artículos" }}
                                 </span>
                             </div>
                         @endif

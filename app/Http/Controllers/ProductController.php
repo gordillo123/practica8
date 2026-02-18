@@ -288,11 +288,19 @@ class ProductController extends Controller
 
     /**
      * Show welcome page with paginated products
-     * Shows 12 products per page (4 products per row, 3 rows per page)
+     * Shows 20 products per page (4 products per row, 5 rows per page)
      */
     public function welcome(Request $request)
     {
-        $products = Product::orderBy('created_at', 'desc')->paginate(20);
+        $search = $request->query('search');
+
+        $query = Product::orderBy('created_at', 'desc');
+
+        if ($search) {
+            $query->where('name', 'like', "%{$search}%");
+        }
+
+        $products = $query->paginate(20)->withQueryString();
 
         // Add pagination info for display
         $paginationInfo = [
@@ -302,6 +310,7 @@ class ProductController extends Controller
             'total_items' => $products->total(),
             'showing_from' => $products->firstItem(),
             'showing_to' => $products->lastItem(),
+            'search_query' => $search,
         ];
 
         return view("welcome", compact('products', 'paginationInfo'));
