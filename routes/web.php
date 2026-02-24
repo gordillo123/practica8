@@ -13,9 +13,10 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CompanyController;
 
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\CartController;
 
-Route::get("/", [ProductController::class, "welcome"])->name("welcome");
-Route::get("/welcome-simple", [ProductController::class, "welcomeSimple"])->name("welcome.simple");
+Route::get("/", [ProductController::class , "welcome"])->name("welcome");
+Route::get("/welcome-simple", [ProductController::class , "welcomeSimple"])->name("welcome.simple");
 
 
 
@@ -55,6 +56,7 @@ Route::post("password/confirm", [ConfirmPasswordController::class , "confirm"]);
 
 Route::middleware(["auth", "security:auth"])->group(function () {
     Route::get("/home", [HomeController::class , "index"])->name("home");
+    Route::get("/cart", [CartController::class , "index"])->name("cart");
 
     // Rutas de productos
     Route::resource("products", ProductController::class)->except([

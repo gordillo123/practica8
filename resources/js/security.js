@@ -60,7 +60,7 @@ $(document).ready(function () {
     function init() {
         preventBackNavigation();
         handleCachedPage();
-        addLogoutConfirmation();
+        // addLogoutConfirmation();
 
         console.log("Security module loaded");
     }

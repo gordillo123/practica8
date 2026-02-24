@@ -22,8 +22,24 @@ class HomeController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view("home");
+        $search = $request->query('search');
+        $query = \App\Models\Product::orderBy('created_at', 'desc');
+
+        if ($search) {
+            $query->where('name', 'like', "%{$search}%");
+        }
+
+        $products = $query->paginate(20)->withQueryString();
+
+        $paginationInfo = [
+            'current_page' => $products->currentPage(),
+            'total_pages' => $products->lastPage(),
+            'total_items' => $products->total(),
+            'search_query' => $search,
+        ];
+
+        return view("home", compact('products', 'paginationInfo'));
     }
 }
