@@ -42,7 +42,13 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav me-auto"></ul>
+                    <ul class="navbar-nav me-auto">
+                        @auth
+                            <li class="nav-item">
+                                <a class="nav-link fw-semibold" href="{{ route('orders.index') }}"><i class="bi bi-bag-check me-1"></i>Mis Compras</a>
+                            </li>
+                        @endauth
+                    </ul>
                     <ul class="navbar-nav ms-auto align-items-center gap-2">
 
                         @guest
@@ -274,9 +280,13 @@
 
     function clearCart() {
         if (confirm('¿Vaciar todo el listado?')) {
-            cartSave([]);
-            if (typeof renderFullCart === 'function') renderFullCart();
+            cartClear();
         }
+    }
+
+    function cartClear() {
+        cartSave([]);
+        if (typeof renderFullCart === 'function') renderFullCart();
     }
 
     function cartShowToast(msg) {

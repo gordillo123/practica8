@@ -38,9 +38,9 @@
                             </div>
                         </div>
 
-                        <button class="w-full py-4 accent-gradient text-white rounded-2xl font-bold shadow-lg shadow-accent/20 hover:scale-[1.02] active:scale-95 transition-all text-lg">
-                            Finalizar Compra
-                        </button>
+                        <a href="{{ route('checkout') }}" class="w-full py-4 accent-gradient text-white rounded-2xl font-bold shadow-lg shadow-accent/20 hover:scale-[1.02] active:scale-95 transition-all text-lg flex items-center justify-center" style="text-decoration:none;">
+                            Proceder al Pago
+                        </a>
                         
                         <a href="{{ route('home') }}" class="w-full mt-4 py-3 bg-gray-50 dark:bg-white/5 text-gray-700 dark:text-white rounded-2xl font-bold flex items-center justify-center gap-2 border border-gray-100 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-white/10 transition-all" style="text-decoration:none;">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>

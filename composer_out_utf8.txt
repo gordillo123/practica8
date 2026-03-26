@@ -1,0 +1,69 @@
+﻿composer : Warning: Accessing 
+repo.packagist.org over http 
+which is an insecure protocol.
+En línea: 1 Carácter: 1
++ composer require 
+stripe/stripe-php > 
+composer_out.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : No 
+   tSpecified: (Warning: Access  
+  ...ecure protocol.:String) [   
+ ], RemoteException
+    + FullyQualifiedErrorId : Na 
+   tiveCommandError
+ 
+http://repo.packagist.org could 
+not be fully loaded (curl error 
+60 while downloading https://repo
+.packagist.org/p2/stripe/stripe-p
+hp.json: SSL certificate 
+problem: unable to get local 
+issuer certificate), package 
+information was loaded from the 
+local cache and may be out of 
+date
+The following exception 
+indicates a possible issue with 
+the Avast Firewall
+Check https://getcomposer.org/loc
+al-issuer for details
+
+In CurlDownloader.php line 390:
+                                 
+  curl error 60 while downloadi  
+  ng https://repo.packagist.org  
+  /p2/stripe/stripe-php.json: S  
+  SL certificate problem: unabl  
+  e to get local issuer certifi  
+  cate                           
+                                 
+
+require [--dev] [--dry-run] 
+[--prefer-source] 
+[--prefer-dist] 
+[--prefer-install 
+PREFER-INSTALL] [--fixed] 
+[--no-suggest] [--no-progress] 
+[--no-update] [--no-install] 
+[--no-audit] [--audit-format 
+AUDIT-FORMAT] [--update-no-dev] 
+[-w|--update-with-dependencies] [
+-W|--update-with-all-dependencies
+] [--with-dependencies] 
+[--with-all-dependencies] 
+[--ignore-platform-req 
+IGNORE-PLATFORM-REQ] 
+[--ignore-platform-reqs] 
+[--prefer-stable] 
+[--prefer-lowest] 
+[-m|--minimal-changes] 
+[--sort-packages] 
+[-o|--optimize-autoloader] 
+[-a|--classmap-authoritative] 
+[--apcu-autoloader] 
+[--apcu-autoloader-prefix 
+APCU-AUTOLOADER-PREFIX] [--] 
+[<packages>...]
+

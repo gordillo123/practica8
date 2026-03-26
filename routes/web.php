@@ -14,6 +14,7 @@ use App\Http\Controllers\CompanyController;
 
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\OrderController;
 
 Route::get("/", [ProductController::class , "welcome"])->name("welcome");
 Route::get("/welcome-simple", [ProductController::class , "welcomeSimple"])->name("welcome.simple");
@@ -58,6 +59,17 @@ Route::middleware(["auth", "security:auth"])->group(function () {
     Route::get("/home", [HomeController::class , "index"])->name("home");
     Route::get("/cart", [CartController::class , "index"])->name("cart");
 
+    // Checkout Routes
+    Route::get("/checkout", [\App\Http\Controllers\CheckoutController::class , "index"])->name("checkout");
+    Route::post("/checkout/process", [\App\Http\Controllers\CheckoutController::class , "process"])->name("checkout.process");
+    Route::get("/checkout/stripe/success", [\App\Http\Controllers\CheckoutController::class, "stripeSuccess"])->name("checkout.stripe.success");
+    Route::get("/checkout/stripe/cancel", [\App\Http\Controllers\CheckoutController::class, "stripeCancel"])->name("checkout.stripe.cancel");
+    Route::get("/order/{order}/receipt", [\App\Http\Controllers\CheckoutController::class , "receipt"])->name("order.receipt");
+    Route::get("/order/{order}/ticket", [\App\Http\Controllers\CheckoutController::class , "ticket"])->name("order.ticket");
+
+    // Rutas de Compras
+    Route::get("/mis-compras", [OrderController::class , "index"])->name("orders.index");
+
     // Rutas de productos
     Route::resource("products", ProductController::class)->except([
         "show",
@@ -83,6 +95,7 @@ Route::middleware(["auth", "security:auth"])->group(function () {
 
     // Rutas de usuarios (Solo Admin)
     Route::middleware(["role:admin"])->group(function () {
+            Route::get("admin/compras", [OrderController::class, "adminIndex"])->name("admin.orders.index");
             Route::resource("users", UserController::class)->except([
                 "show",
                 "update",

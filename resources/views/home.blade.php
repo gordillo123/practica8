@@ -18,6 +18,10 @@
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                         Añadir Producto
                     </a>
+                    <a href="{{ route('admin.orders.index') }}" class="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-white/5 text-accent font-semibold rounded-2xl border border-accent hover:bg-accent/5 transition-all shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                        Historial de Compras
+                    </a>
                 </div>
             </div>
 
